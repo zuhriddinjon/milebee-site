@@ -79,7 +79,7 @@
 <h2 id="backup">4. Optional cloud backup and sign-in</h2>
 <p>Cloud backup and sync between devices is a Pro feature and is <strong>off by default</strong>. No account is needed to use Milebee. If you turn backup on:</p>
 <ul>
-<li>You sign in with <strong>Sign in with Apple</strong> (iOS) or <strong>Google Sign-In</strong> (Android) through Google Firebase Authentication. We receive a user ID, the email address provided by Apple or Google (with Apple this may be a private relay address) and, if provided, your name (and for Google, profile picture link).</li>
+<li>You sign in with <strong>Sign in with Apple</strong> (iOS) or <strong>Google Sign-In</strong> (Android) through Google Firebase Authentication. We receive a user ID and the email address provided by Apple or Google (with Apple this may be a private relay address). With Google Sign-In on Android we also receive your name and profile picture link if your Google account provides them; on iOS we do not request your name.</li>
 <li>The following records are copied to Google Cloud Firestore under your user ID, readable and writable only by your signed-in account: trips (including start/end coordinates and addresses, purpose, client, category, distance, odometer values), simplified route lines (up to about 100 points per trip), trip edit history, tolls and parking expenses, vehicles (including licence plate), odometer readings, saved places (name, location, radius), classification rules, logbook periods, app settings and report export history (period and totals).</li>
 <li><strong>Raw GPS points are never uploaded.</strong> Your name and business name for reports and analytics preferences are not uploaded.</li>
 <li>Sync runs when the app opens, shortly after you change data, and periodically in the background.</li>
@@ -89,7 +89,7 @@
 <h2 id="services">5. Analytics, crash reports and other services</h2>
 <p>The app uses the following Google Firebase services. Google processes this data on our behalf as a service provider/processor.</p>
 <ul>
-<li><strong>Firebase Analytics</strong>: app usage events such as onboarding steps, permission results (granted/denied), a trip was recorded (with distance and duration rounded into broad ranges, never exact values or locations), a trip was classified (category and method), a report was exported (country template), paywall views and purchase outcomes, and tracking-problem reports (reason, device model and OS version). Firebase also collects an app instance identifier, device and OS information, app version, language and approximate country/region derived from the IP address. Events <strong>never contain coordinates, addresses, place names or trip purposes</strong>. You can switch analytics off in <em>Settings &rsaquo; Privacy &rsaquo; Share anonymous usage data</em>.</li>
+<li><strong>Firebase Analytics</strong>: app usage events such as onboarding steps, permission results (granted/denied), a trip was recorded (with distance and duration rounded into broad ranges, never exact values or locations), a trip was classified (category and method), a report was exported (country template), paywall views and purchase outcomes, and tracking-problem reports (reason, device model and OS version). Firebase also collects an app instance identifier, device and OS information, app version, language and approximate country/region derived from the IP address. Events <strong>never contain coordinates, addresses, place names or trip purposes</strong>. You can switch analytics off in <em>Settings &rsaquo; Privacy &rsaquo; Share usage analytics</em>. These statistics are pseudonymous (linked to an app instance ID, not to your account).</li>
 <li><strong>Firebase Crashlytics</strong>: when the app crashes, a crash report with the stack trace, device model, OS version, app version and a Crashlytics installation identifier, used only to fix bugs.</li>
 <li><strong>Firebase Remote Config</strong>: downloads app settings such as default mileage rates and minimum supported app version. It uses a Firebase installation identifier and does not receive your trip data.</li>
 <li><strong>Firebase App Check</strong>: checks that requests to our backend come from a genuine copy of the app, using Apple App Attest/DeviceCheck on iOS or Google Play Integrity on Android. It processes device attestation tokens, not your trips.</li>
@@ -104,7 +104,7 @@
 
 <h2 id="sharing">8. Exports and things you share</h2>
 <p>You can export reports (PDF), trip lists (CSV) and a full data export at any time. Files are created on your phone and go only where <em>you</em> send them through the system share sheet (for example email, a cloud drive or your accountant). Once shared, those copies are outside our control. If you import a CSV from another mileage app, it is read on your device only.</p>
-<p>If you email us for support, we receive your email address and whatever you include. The in-app &ldquo;send report&rdquo; option pre-fills app version, device model, OS version, permission and tracking status and trip counts; it never includes coordinates or addresses, and you can edit it before sending.</p>
+<p>If you email us for support, we receive your email address and whatever you include. The in-app &ldquo;send report&rdquo; option pre-fills app version, device model, OS version, country setting, permission and tracking status and trip counts; it never includes coordinates or addresses, and you can edit it before sending.</p>
 
 <h2 id="nosale">9. What we do not do</h2>
 <ul>
@@ -117,7 +117,7 @@
 <h2 id="retention">10. Retention and deletion</h2>
 <ul>
 <li><strong>Raw GPS points</strong>: deleted automatically from your phone after 30 days.</li>
-<li><strong>Trips and other records on your phone</strong>: kept until you delete them. <em>Settings &rsaquo; Delete account and data</em> removes them from the app; uninstalling the app erases all of the app&rsquo;s local storage from the phone.</li>
+<li><strong>Trips and other records on your phone</strong>: kept until you delete them. <em>Settings &rsaquo; Delete account and data</em> permanently erases everything Milebee stores on the phone (trips, routes, GPS points, vehicles, places, settings and related caches) and resets the analytics identifier; uninstalling the app also erases all of the app&rsquo;s local storage. If you are signed out when you do this, a cloud backup made earlier is not affected; sign in again first to delete it too, or email us.</li>
 <li><strong>Cloud backup</strong>: kept while your account exists. <em>Settings &rsaquo; Delete account and data</em> asks you to confirm your Apple or Google sign-in, then deletes every document in your cloud backup and deletes your Firebase account. If you cannot use the app, email us and we will delete it within 30 days (see <a href="../delete-account/">Delete your account and data</a>).</li>
 <li><strong>Analytics data</strong>: kept by Firebase for up to 14 months, then deleted. <strong>Crash reports</strong>: kept by Crashlytics for about 90 days.</li>
 <li><strong>Support emails</strong>: kept as long as needed to answer you, and no longer than 2 years.</li>
@@ -152,7 +152,6 @@
 <tr><td>Precise Location</td><td>Cloud backup only (trip start/end points, simplified routes, saved places)</td><td>App Functionality</td><td>Yes</td></tr>
 <tr><td>Coarse Location</td><td>Region derived from IP by Firebase Analytics</td><td>Analytics</td><td>No</td></tr>
 <tr><td>Email Address</td><td>Sign in for cloud backup</td><td>App Functionality</td><td>Yes</td></tr>
-<tr><td>Name</td><td>Sign in for cloud backup, if Apple provides it</td><td>App Functionality</td><td>Yes</td></tr>
 <tr><td>User ID</td><td>Firebase account ID for cloud backup</td><td>App Functionality</td><td>Yes</td></tr>
 <tr><td>Other User Content</td><td>Cloud backup (trip purposes, clients, vehicles, plates, expenses)</td><td>App Functionality</td><td>Yes</td></tr>
 <tr><td>Device ID</td><td>Firebase app instance / installation IDs</td><td>Analytics, App Functionality</td><td>No</td></tr>
