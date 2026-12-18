@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zuhriddinjon.github.io/milebee-site/sitemap.xml
